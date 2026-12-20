@@ -220,9 +220,15 @@ export function techCount(tag: Tech) {
   return all.filter((t) => t.includes(tag)).length;
 }
 
-export const path = [
+export const path: { when: string; what: string; where: string; note: string; link?: { label: string; url: string } }[] = [
   { when: "2025 to now", what: "Full stack developer", where: "ATTS Technology, Coimbatore", note: "Jewellery ERP, N-Loan and CI/CD with the MERN stack." },
-  { when: "2023 to 2025", what: "MERN stack development", where: "Brototype, Coimbatore", note: "Certificate in full stack MERN development." },
+  {
+    when: "2023 to 2025",
+    what: "MERN stack development",
+    where: "Brototype, Coimbatore",
+    note: "Certificate in full stack MERN development.",
+    link: { label: "View certificate", url: "https://v2-app.brototype.com/portfolio?id=97105a4c-e559-4b35-9f65-7ff62f92a218" },
+  },
   { when: "2022 to 2023", what: "Site engineer", where: "T&I Construction, Saudi Arabia", note: "Supervised on-site work to spec and safety standards, working with managers, vendors and teams." },
   { when: "2017 to 2021", what: "B.E. Mechanical Engineering", where: "CMS College of Engineering, Anna University", note: "Coimbatore." },
 ];
@@ -239,4 +245,5 @@ export const commands = [
   { group: "Links", label: "LinkedIn", action: profile.links.linkedin },
   { group: "Links", label: "LeetCode", action: profile.links.leetcode },
   { group: "Links", label: "Travelie live site", action: "https://travelie.vercel.app/" },
+  { group: "Links", label: "Brototype certificate", action: "https://v2-app.brototype.com/portfolio?id=97105a4c-e559-4b35-9f65-7ff62f92a218" },
 ];

@@ -1,5 +1,6 @@
 import { path } from "@/lib/content";
 import Head from "./Head";
+import { ArrowIcon } from "./Icons";
 
 export default function Path() {
   return (
@@ -22,6 +23,17 @@ export default function Path() {
               </div>
               <p className="mt-0.5 text-[15px] text-mute">{p.where}</p>
               <p className="mt-3 text-[15px] text-ink/85">{p.note}</p>
+              {p.link ? (
+                <a
+                  href={p.link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-line-2 px-4 text-[14px] font-medium transition hover:border-accent hover:text-ink"
+                >
+                  {p.link.label}
+                  <ArrowIcon className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              ) : null}
             </li>
           ))}
         </ol>
