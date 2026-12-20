@@ -9,7 +9,7 @@ export default function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
       <Head kicker="Featured projects" title="Two products I built and" serif="deployed on my own.">
-        <p>Each has its own domain. I handled everything from the database to deployment.</p>
+        <p>I handled everything from the database to deployment.</p>
       </Head>
 
       <div data-reveal className="mb-10 flex flex-wrap items-center gap-2">
@@ -83,6 +83,7 @@ export default function Projects() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">
+                  {p.live ? (
                   <a
                     href={p.live.url}
                     target="_blank"
@@ -93,6 +94,7 @@ export default function Projects() {
                     Visit {p.live.label}
                     <ArrowIcon className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
+                  ) : null}
                   <a
                     href={p.repo}
                     target="_blank"

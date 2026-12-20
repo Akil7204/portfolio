@@ -32,11 +32,6 @@ export const tech = {
 } as const;
 export type Tech = keyof typeof tech;
 
-export const facts = [
-  { value: 2, label: "Business platforms at ATTS Technology" },
-  { value: 5, label: "Personal projects on GitHub" },
-  { value: 2, label: "Products with their own live sites" },
-];
 
 /** The four layers of the stack explorer in the hero. */
 export const layers = [
@@ -125,7 +120,7 @@ export type Project = {
   features: string[];
   stack: string[];
   tech: Tech[];
-  live: { label: string; url: string };
+  live?: { label: string; url: string };
   repo: string;
   visual: "travel" | "shop";
 };
@@ -146,7 +141,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Socket.IO", "Firebase", "AWS S3", "PayU", "Tailwind CSS", "Material UI", "Azure VM"],
     tech: ["next", "react", "redux", "tailwind", "node", "express", "mongodb", "socket", "firebase", "aws", "payments"],
-    live: { label: "travelie.life", url: "https://travelie.life/" },
+    live: { label: "travelie.vercel.app", url: "https://travelie.vercel.app/" },
     repo: "https://github.com/Akil7204/Travelie",
     visual: "travel",
   },
@@ -165,10 +160,15 @@ export const projects: Project[] = [
     ],
     stack: ["Node.js", "Express", "EJS", "MongoDB", "Razorpay", "JWT", "Nodemailer", "PDFKit", "Chart.js", "Cropper.js", "Multer", "exceljs", "AWS EC2"],
     tech: ["node", "express", "mongodb", "jwt", "payments", "aws"],
-    live: { label: "hloom.xyz", url: "https://hloom.xyz/" },
     repo: "https://github.com/Akil7204/H_loom---Ecommerce-website",
     visual: "shop",
   },
+];
+
+export const facts = [
+  { value: 2, label: "Business platforms at ATTS Technology" },
+  { value: 5, label: "Personal projects on GitHub" },
+  { value: projects.filter((p) => p.live).length, label: "Live product demos" },
 ];
 
 export const miniProjects = [
@@ -238,6 +238,5 @@ export const commands = [
   { group: "Links", label: "GitHub", action: profile.links.github },
   { group: "Links", label: "LinkedIn", action: profile.links.linkedin },
   { group: "Links", label: "LeetCode", action: profile.links.leetcode },
-  { group: "Links", label: "Travelie live site", action: "https://travelie.life/" },
-  { group: "Links", label: "Hloom live site", action: "https://hloom.xyz/" },
+  { group: "Links", label: "Travelie live site", action: "https://travelie.vercel.app/" },
 ];

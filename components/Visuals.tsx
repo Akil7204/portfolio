@@ -18,7 +18,7 @@ const picked = 13;
 
 export function TravelVisual() {
   return (
-    <Frame url="travelie.life">
+    <Frame url="travelie.vercel.app">
       <div className="grid grid-cols-[1fr_1fr] gap-4 sm:gap-6">
         <div className="rounded-xl border border-line p-3 sm:p-4">
           <p className="text-[12px] font-medium text-mute">Choose a seat</p>
@@ -59,7 +59,7 @@ const bars = [38, 62, 48, 80, 66, 92, 74];
 
 export function ShopVisual() {
   return (
-    <Frame url="hloom.xyz">
+    <Frame url="hloom">
       <div className="grid grid-cols-[1.1fr_0.9fr] gap-4 sm:gap-6">
         <div className="grid grid-cols-2 gap-2.5">
           {[0, 1, 2, 3].map((i) => (
